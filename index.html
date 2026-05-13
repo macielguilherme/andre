@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+    <title>Konoha Gamer Shop | Fullscreen 2060x1080</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#7ad0ff",
+                        "surface-dim": "#0e1321",
+                        "on-secondary-fixed": "#001e2c",
+                        "tertiary": "#ebb2ff",
+                        "tertiary-container": "#180025",
+                        "surface": "#0e1321",
+                        "on-primary-fixed-variant": "#434751",
+                        "inverse-surface": "#dee2f7",
+                        "primary": "#c3c6d3",
+                        "surface-container": "#1a1f2e",
+                        "on-surface-variant": "#c6c6cc",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#003549",
+                        "surface-container-lowest": "#090e1c",
+                        "on-tertiary": "#520072",
+                        "tertiary-fixed": "#f8d8ff",
+                        "primary-fixed": "#dfe2f0",
+                        "on-error": "#690005",
+                        "on-secondary-container": "#004964",
+                        "secondary": "#8bd5ff",
+                        "on-tertiary-fixed-variant": "#74009f",
+                        "secondary-container": "#00bdfd",
+                        "on-primary-fixed": "#171c25",
+                        "primary-fixed-dim": "#c3c6d3",
+                        "surface-tint": "#c3c6d3",
+                        "surface-container-low": "#161b2a",
+                        "secondary-fixed": "#c3e8ff",
+                        "outline-variant": "#45464b",
+                        "surface-container-highest": "#2f3444",
+                        "inverse-primary": "#5a5e6a",
+                        "on-background": "#dee2f7",
+                        "background": "#0e1321",
+                        "on-surface": "#dee2f7",
+                        "surface-container-high": "#252a39",
+                        "on-tertiary-fixed": "#320047",
+                        "on-tertiary-container": "#be21ff",
+                        "on-secondary-fixed-variant": "#004c69",
+                        "inverse-on-surface": "#2b3040",
+                        "error-container": "#93000a",
+                        "primary-container": "#070b14",
+                        "outline": "#909096",
+                        "surface-bright": "#343949",
+                        "tertiary-fixed-dim": "#ebb2ff",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#767a86",
+                        "on-primary": "#2c303b",
+                        "surface-variant": "#2f3444"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "xl": "80px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "lg": "48px",
+                        "margin": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Sora"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-xl": ["Sora"],
+                        "headline-xl-mobile": ["Sora"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg": ["Sora"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-xl-mobile": ["32px", { "lineHeight": "1.1", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Garantia de ocupação total da tela 2060x1080 */
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        body {
+            background-color: #070b14;
+            color: #dee2f7;
+            background-image: radial-gradient(circle at 50% 50%, #1e0a2e 0%, #070b14 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Container principal flex para garantir altura total */
+        .app-root {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* Conteúdo flexível que empurra footer para baixo */
+        .main-content {
+            flex: 1 0 auto;
+            width: 100%;
+        }
+
+        .glass-card {
+            background-color: rgba(26, 31, 46, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .glass-card:hover {
+            border-color: #00bdfd;
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.15);
+        }
+
+        .neon-glow-primary {
+            box-shadow: 0 0 15px #00bfff;
+        }
+
+        .text-glow {
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.8);
+        }
+
+        /* Ajuste específico para tela 2060x1080: remover margens indesejadas e garantir 100% vertical */
+        @media (min-width: 2060px) and (min-height: 1080px) {
+            .container-2060 {
+                max-width: 2060px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            section, header, footer {
+                scroll-margin: 0;
+            }
+        }
+
+        /* Remove qualquer padding/margin extra que possa quebrar fullscreen */
+        .no-extra-space {
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased overflow-x-hidden">
+    <div class="app-root">
+        <!-- TopNavBar -->
+        <nav class="fixed top-0 w-full z-[100] backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,191,255,0.1)] bg-surface/70 dark:bg-surface/70 text-secondary dark:text-secondary font-headline-md text-headline-md">
+            <div class="flex justify-between items-center mx-auto px-margin h-20 w-full max-w-[2060px]">
+                <div class="flex items-center gap-base">
+                    <img alt="Konoha Gamer Shop Logo" class="h-10 w-10 object-contain rounded-full border border-secondary/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKre1kMkwP1xZDogMqYM4f8mkEUAsVmXk0mHVA0tOJGYYjnL1uORObDTO5vkUBDtnKMXSo6Qb_cMjaUcFrIEh6Myjx_43A4RpcE1MhkWxE8VTmBaNDdD3LWzc6-4-xftYRziZx2pc4inLJY0gWIsui7O4gM_L9n8lkqwNzNblToleLW96vCGunx9X42XIBerwa-drxoDZU_gbhdhJDjTrXxk1cp2XzB5lH-dG8Eq2CLLauBwO6ShBpHuwmVFfPnG_gsSZNYBLWq6ob">
+                    <span class="font-headline-lg text-headline-lg font-bold tracking-tighter text-on-surface dark:text-on-surface uppercase">KONOHA GAMER SHOP</span>
+                </div>
+                <div class="hidden md:flex gap-gutter items-center font-label-caps text-label-caps uppercase">
+                    <a class="text-secondary border-b-2 border-secondary pb-1 glow-secondary transition-colors duration-300" href="#">Início</a>
+                    <a class="text-on-surface-variant hover:text-secondary hover:shadow-[0_0_15px_#00bdfd] transition-all duration-300" href="#">Hardware</a>
+                    <a class="text-on-surface-variant hover:text-secondary hover:shadow-[0_0_15px_#00bdfd] transition-all duration-300" href="#">Equipamentos</a>
+                    <a class="text-on-surface-variant hover:text-secondary hover:shadow-[0_0_15px_#00bdfd] transition-all duration-300" href="#">Sobre</a>
+                    <a class="text-on-surface-variant hover:text-secondary hover:shadow-[0_0_15px_#00bdfd] transition-all duration-300" href="#">Contato</a>
+                </div>
+                <div class="flex items-center gap-md">
+                    <div class="flex gap-sm">
+                        <button class="text-on-surface-variant hover:text-secondary transition-colors">
+                            <span class="material-symbols-outlined">search</span>
+                        </button>
+                        <button class="text-on-surface-variant hover:text-secondary transition-colors">
+                            <span class="material-symbols-outlined">shopping_cart</span>
+                        </button>
+                    </div>
+                    <button class="bg-secondary-container text-on-secondary px-md py-sm rounded font-label-caps text-label-caps uppercase hover:neon-glow-primary transition-all duration-300">
+                        ENTRAR
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT: OCUPA 100% DA ALTURA DISPONÍVEL -->
+        <div class="main-content">
+            <!-- Hero Section - ajustado para preencher espaço restante sem margens extras -->
+            <header class="relative pt-32 pb-24 md:pt-48 md:pb-32 px-margin flex items-center justify-center min-h-[85vh] w-full overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img alt="Cyberpunk anime cityscape" class="w-full h-full object-cover opacity-30 object-center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFkrw_jEVpEQ-4cNGNlVql_ibhx2iAr3P93jp_KvP6FLk8UHYZRPu5JSIn_kQuzWrTL5WdD_x2S_2SHhNym8NRIotHsNBEji-pklwQC7uCO2-4DzuQiVVd62KIVHXWxmeWiI--pwJYgcVVmka_tzeaOvdxu8LTcf_YzTDgYgZMarJNeOTP48VDhkyMgV3c8Mm4zFAAVRvuI5aZQ0nhlSL-_-OmbNb9uW19WZv1bEoQBJmRWI-_qLvKyCurpfwhmGPSA8GYK51-k7oD">
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary-container via-transparent to-transparent"></div>
+                </div>
+                <div class="relative z-10 text-center max-w-4xl mx-auto flex flex-col items-center gap-lg">
+                    <h1 class="font-headline-xl text-headline-xl md:text-[64px] text-on-surface text-glow uppercase leading-tight">Bem-vindo à Vila Gamer!</h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Games, periféricos e produtos geeks inspirados no universo ninja. Eleve seu setup ao nível Hokage com nossa tecnologia de ponta.</p>
+                    <button class="mt-md bg-secondary-container text-on-secondary px-lg py-md rounded-full font-headline-md text-headline-md uppercase hover:neon-glow-primary transition-all duration-300 flex items-center gap-sm">
+                        Ver Produtos
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Products Section -->
+            <section class="py-xl px-margin mx-auto w-full max-w-[2060px]">
+                <div class="flex items-center justify-between mb-lg">
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface uppercase border-l-4 border-secondary pl-sm">Produtos em Destaque</h2>
+                    <button class="text-secondary font-label-caps text-label-caps flex items-center gap-xs hover:text-tertiary transition-colors">
+                        Ver Todos <span class="material-symbols-outlined text-sm">chevron_right</span>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                    <!-- Product Card 1 -->
+                    <div class="glass-card rounded-xl p-md flex flex-col gap-md transition-all duration-300 group cursor-pointer">
+                        <div class="relative h-64 w-full rounded-lg overflow-hidden bg-surface-container-highest/50 flex items-center justify-center p-sm">
+                            <img alt="Mechanical Keyboard RGB" class="max-h-full max-w-full object-contain drop-shadow-[0_0_15px_rgba(0,191,255,0.3)] group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp-rpWDcG7zeGH1PkJOeXsA99bxxNv_MBOm1kkSlYnMKhv79NJZcxeHiipbY8f_Upuo3goYO3awjapk86UDA6pb2FAFFIV_TLhE_ggzN45hVbprWhcLmHe6E2geU0e0Ul_h1OtrhahMRLp3juTBQ8Bwg2-2evJDbvjMKf2DE-XAGtTIwwlR-zy1Bbds9uK1JDQgp2b2veaTsxDRZERVOl1qgaUUhGVYZHr673h274fQGTq-SzGPMpDcQvL4CNLzaHp3udVXHn-jW5m">
+                            <div class="absolute top-sm right-sm bg-secondary/10 text-secondary font-label-caps text-label-caps px-sm py-xs rounded border border-secondary/30">IN STOCK</div>
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Teclado Mecânico RGB</h3>
+                            <p class="font-label-caps text-label-caps text-on-surface-variant">Switch Blue / TKL</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-auto pt-sm border-t border-white/5">
+                            <span class="font-headline-md text-headline-md text-secondary">R$ 349,90</span>
+                            <button class="text-secondary hover:text-tertiary transition-colors p-sm rounded-full bg-surface-container-high/50 hover:bg-surface-container-high">
+                                <span class="material-symbols-outlined" data-weight="fill">shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2 -->
+                    <div class="glass-card rounded-xl p-md flex flex-col gap-md transition-all duration-300 group cursor-pointer">
+                        <div class="relative h-64 w-full rounded-lg overflow-hidden bg-surface-container-highest/50 flex items-center justify-center p-sm">
+                            <img alt="Wireless Gaming Headset" class="max-h-full max-w-full object-contain drop-shadow-[0_0_15px_rgba(190,33,255,0.3)] group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPjYn3ySqsVTzM0tLhX_dRW-BQCxMWbcBEICmohJKkBJdKEUEL438oFywOwtIoiWNKh9zy24egXk7J_qvO2ofU9kQrjj-pjENn60u6odJof01mp0SAQpIQM2WuY1Mk4dbBSfjrgz2gQHS0bLKkbptyUmrIqfk2DJrardEV3bQSJBC3Xc_LRSakt2CjJ17SYF-j1EAmEv-8q3gupUZEtr3SiGpTcecHRe7mcZvx5fiWtniRJvBfJYgGrSTFjLQ1bJo6nZTNAj4nrp7C">
+                            <div class="absolute top-sm right-sm bg-tertiary/10 text-tertiary font-label-caps text-label-caps px-sm py-xs rounded border border-tertiary/30">RARE</div>
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Headset Gamer PRO</h3>
+                            <p class="font-label-caps text-label-caps text-on-surface-variant">7.1 Surround / Wireless</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-auto pt-sm border-t border-white/5">
+                            <span class="font-headline-md text-headline-md text-secondary">R$ 199,90</span>
+                            <button class="text-secondary hover:text-tertiary transition-colors p-sm rounded-full bg-surface-container-high/50 hover:bg-surface-container-high">
+                                <span class="material-symbols-outlined" data-weight="fill">shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3 -->
+                    <div class="glass-card rounded-xl p-md flex flex-col gap-md transition-all duration-300 group cursor-pointer">
+                        <div class="relative h-64 w-full rounded-lg overflow-hidden bg-surface-container-highest/50 flex items-center justify-center p-sm">
+                            <img alt="Cyberpunk Controller" class="max-h-full max-w-full object-contain drop-shadow-[0_0_15px_rgba(0,191,255,0.3)] group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP32cKeeHSDg_-ieDt89FBC0VVAXvuuSr8SpbT1lyAY1EI1kj6scmqCj9U7tfC3wXNHiaktIn1GhxnQLQfeO03BSX8WyEjb6yhPOwND8EQw474Xl3OS2r-DE-diZlb_gUBuZI7d3ZKv3gdCc_srxM5e1Y41KRGbfqDUfqdMvrlAw8Wsqr141vo_qEjenJaQ1Gex7RBMwP368V6xpjmXpAo1uyJkIsqKZ99L2mCNp1RGHP4TIcaCnvySwhaoO3TqK8Eps-6hFJjmsVc">
+                            <div class="absolute top-sm right-sm bg-secondary/10 text-secondary font-label-caps text-label-caps px-sm py-xs rounded border border-secondary/30">IN STOCK</div>
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Controle Cyber-Pad Pro</h3>
+                            <p class="font-label-caps text-label-caps text-on-surface-variant">Haptic Feedback / PC & Console</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-auto pt-sm border-t border-white/5">
+                            <span class="font-headline-md text-headline-md text-secondary">R$ 249,90</span>
+                            <button class="text-secondary hover:text-tertiary transition-colors p-sm rounded-full bg-surface-container-high/50 hover:bg-surface-container-high">
+                                <span class="material-symbols-outlined" data-weight="fill">shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section class="py-xl px-margin mx-auto w-full max-w-[2060px]">
+                <div class="glass-card rounded-xl p-lg flex flex-col md:flex-row gap-lg items-center relative overflow-hidden">
+                    <div class="absolute -right-32 -top-32 w-96 h-96 bg-tertiary/20 rounded-full blur-[100px] pointer-events-none"></div>
+                    <div class="flex-1 flex flex-col gap-md z-10">
+                        <h2 class="font-headline-xl text-headline-xl-mobile md:text-headline-xl text-on-surface uppercase text-glow">A Forja<br>da Elite</h2>
+                        <p class="font-body-lg text-body-lg text-on-surface-variant">Nascida da paixão pela cultura geek e da determinação em fornecer o melhor equipamento para os verdadeiros guerreiros digitais. Inspirados no legado da Vila da Folha, selecionamos cada hardware para garantir que seu desempenho alcance o nível Hokage.</p>
+                        <div class="flex gap-md mt-sm">
+                            <div class="flex flex-col">
+                                <span class="font-headline-lg text-headline-lg text-secondary">10k+</span>
+                                <span class="font-label-caps text-label-caps text-on-surface-variant">Ninjas Equipados</span>
+                            </div>
+                            <div class="flex flex-col border-l border-white/10 pl-md">
+                                <span class="font-headline-lg text-headline-lg text-tertiary">99%</span>
+                                <span class="font-label-caps text-label-caps text-on-surface-variant">Missões Sucesso</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1 relative z-10 flex justify-center items-center p-md">
+                        <div class="w-full h-full aspect-square max-w-md rounded-full border-4 border-secondary/20 p-md flex items-center justify-center relative animate-[spin_60s_linear_infinite]">
+                            <div class="absolute inset-0 border-t-4 border-secondary rounded-full"></div>
+                            <img alt="Konoha Logo" class="w-3/4 h-3/4 object-contain drop-shadow-[0_0_30px_rgba(0,191,255,0.5)] animate-[spin_60s_linear_infinite_reverse]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKre1kMkwP1xZDogMqYM4f8mkEUAsVmXk0mHVA0tOJGYYjnL1uORObDTO5vkUBDtnKMXSo6Qb_cMjaUcFrIEh6Myjx_43A4RpcE1MhkWxE8VTmBaNDdD3LWzc6-4-xftYRziZx2pc4inLJY0gWIsui7O4gM_L9n8lkqwNzNblToleLW96vCGunx9X42XIBerwa-drxoDZU_gbhdhJDjTrXxk1cp2XzB5lH-dG8Eq2CLLauBwO6ShBpHuwmVFfPnG_gsSZNYBLWq6ob">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section class="py-xl px-margin mx-auto mb-xl w-full max-w-[2060px]">
+                <h2 class="font-headline-lg text-headline-lg text-on-surface uppercase border-l-4 border-tertiary pl-sm mb-lg">Comunicações</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                    <a class="glass-card rounded-xl p-md flex items-center gap-md hover:border-tertiary group transition-all duration-300" href="#">
+                        <div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center border border-white/10 group-hover:bg-tertiary/10 transition-colors">
+                            <span class="material-symbols-outlined text-3xl text-on-surface group-hover:text-tertiary transition-colors">forum</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Suporte Tático</span>
+                            <span class="font-headline-md text-headline-md text-on-surface group-hover:text-tertiary transition-colors">WhatsApp</span>
+                            <span class="font-body-md text-body-md text-on-surface-variant mt-xs">+55 11 99999-9999</span>
+                        </div>
+                        <span class="material-symbols-outlined ml-auto text-on-surface-variant group-hover:text-tertiary transition-colors">arrow_forward</span>
+                    </a>
+                    <a class="glass-card rounded-xl p-md flex items-center gap-md hover:border-secondary group transition-all duration-300" href="#">
+                        <div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center border border-white/10 group-hover:bg-secondary/10 transition-colors">
+                            <span class="material-symbols-outlined text-3xl text-on-surface group-hover:text-secondary transition-colors">photo_camera</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Rede Neural</span>
+                            <span class="font-headline-md text-headline-md text-on-surface group-hover:text-secondary transition-colors">Instagram</span>
+                            <span class="font-body-md text-body-md text-on-surface-variant mt-xs">@konohagamershop</span>
+                        </div>
+                        <span class="material-symbols-outlined ml-auto text-on-surface-variant group-hover:text-secondary transition-colors">arrow_forward</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer - sempre fixo no final da tela -->
+        <footer class="w-full py-lg border-t border-white/5 shadow-[0_-10px_40px_rgba(190,33,255,0.05)] bg-surface-container-lowest dark:bg-surface-container-lowest text-secondary dark:text-secondary font-body-md text-body-md">
+            <div class="flex flex-col md:flex-row justify-between items-center mx-auto px-margin gap-md w-full max-w-[2060px]">
+                <div class="flex flex-col items-center md:items-start gap-sm opacity-80 hover:opacity-100 transition-opacity">
+                    <span class="font-headline-md text-headline-md font-black text-on-surface uppercase tracking-wider">KONOHA GAMER SHOP</span>
+                    <span class="font-label-caps text-label-caps text-on-surface-variant">© 2024 Konoha Gamer Shop. Forjado para a Elite Ninja.</span>
+                </div>
+                <div class="flex flex-wrap justify-center gap-md font-label-caps text-label-caps uppercase">
+                    <a class="text-on-surface-variant hover:text-tertiary hover:glow-sm transition-all duration-300" href="#">Termos de Serviço</a>
+                    <a class="text-on-surface-variant hover:text-tertiary hover:glow-sm transition-all duration-300" href="#">Política de Privacidade</a>
+                    <a class="text-on-surface-variant hover:text-tertiary hover:glow-sm transition-all duration-300" href="#">Suporte Técnico</a>
+                    <a class="text-on-surface-variant hover:text-tertiary hover:glow-sm transition-all duration-300" href="#">Trabalhe Conosco</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
